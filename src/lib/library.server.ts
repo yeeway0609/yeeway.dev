@@ -1,12 +1,14 @@
 import 'server-only'
 import { Client, collectPaginatedAPI } from '@notionhq/client'
-import type { LibraryItem, TmdbDetails } from '@/lib/types'
+import type { LibraryItem, TmdbDetails, MangaDexDetails } from '@/lib/types'
 
 const NOTION_API_KEY = process.env.NOTION_API_KEY
 const NOTION_DATABASE_ID = process.env.NOTION_DATABASE_ID
 const TMDB_ACCESS_TOKEN = process.env.TMDB_ACCESS_TOKEN
-const TMDB_BASE = 'https://api.themoviedb.org/3'
-const TMDB_POSTER_BASE = 'https://image.tmdb.org/t/p/w500'
+const TMDB_URL = 'https://api.themoviedb.org/3'
+const TMDB_POSTER_URL = 'https://image.tmdb.org/t/p/w500'
+const MANGADEX_URL = 'https://api.mangadex.org'
+const MANGADEX_COVER_URL = 'https://uploads.mangadex.org/covers'
 
 const notion = new Client({ auth: NOTION_API_KEY })
 
@@ -22,7 +24,7 @@ function parseTmdbUrl(url: string): { type: 'tv' | 'movie', id: number } | null 
 async function getTmdbDetails(type: 'tv' | 'movie', id: number): Promise<TmdbDetails | null> {
   if (!TMDB_ACCESS_TOKEN) return null
 
-  const res = await fetch(`${TMDB_BASE}/${type}/${id}?language=zh-TW`, {
+  const res = await fetch(`${TMDB_URL}/${type}/${id}?language=zh-TW`, {
     method: 'GET',
     headers: {
       Authorization: `Bearer ${TMDB_ACCESS_TOKEN}`,
@@ -38,8 +40,48 @@ async function getTmdbDetails(type: 'tv' | 'movie', id: number): Promise<TmdbDet
   return {
     title: type === 'tv' ? (data.name ?? '') : (data.title ?? ''),
     url: `https://www.themoviedb.org/${type}/${id}`,
-    posterUrl: data.poster_path ? `${TMDB_POSTER_BASE}${data.poster_path}` : null,
+    posterUrl: data.poster_path ? `${TMDB_POSTER_URL}${data.poster_path}` : null,
     releaseDate: type === 'tv' ? (data.first_air_date ?? '') : (data.release_date ?? ''),
+  }
+}
+
+/** https://mangadex.org/title/801513ba-a712-498c-8f57-cae55b38cc92/berserk -> '801513ba-...' */
+function parseMangaDexUrl(url: string): string | null {
+  const match = url.match(/mangadex\.org\/title\/([0-9a-f-]{36})/i)
+  return match ? match[1] : null
+}
+
+function pickMangaDexTitle(title: Record<string, string>, altTitles: Record<string, string>[]): string {
+  const merged: Record<string, string> = Object.assign({}, title, ...altTitles)
+  return merged['zh-hk'] ?? merged['zh'] ?? merged['en'] ?? Object.values(merged)[0] ?? ''
+}
+
+async function getMangaDexDetails(id: string): Promise<MangaDexDetails | null> {
+  const res = await fetch(`${MANGADEX_URL}/manga/${id}?includes[]=cover_art`, {
+    next: { revalidate: 3600 },
+  })
+
+  if (!res.ok) {
+    console.error('[MangaDex] Request failed:', res.status)
+    return null
+  }
+
+  const json = await res.json()
+  const data = json.data
+  if (!data) return null
+
+  const attrs = data.attributes
+  const coverRel = (data.relationships as Array<{ type: string, attributes?: { fileName?: string } }>)
+    .find((r) => r.type === 'cover_art')
+  const coverUrl = coverRel?.attributes?.fileName
+    ? `${MANGADEX_COVER_URL}/${id}/${coverRel.attributes.fileName}.256.jpg`
+    : null
+
+  return {
+    title: pickMangaDexTitle(attrs.title ?? {}, attrs.altTitles ?? []),
+    url: `https://mangadex.org/title/${id}`,
+    coverUrl,
+    startDate: attrs.year ? `${attrs.year}-01-01` : '',
   }
 }
 
@@ -61,12 +103,12 @@ export async function fetchAllLibraryItems(): Promise<LibraryItem[]> {
         const titleProp = props.title as { title?: Array<{ plain_text?: string }> } | undefined
         const typeProp = props.type as { select?: { name?: string } } | undefined
         const ratingProp = props.rating as { number?: number } | undefined
-        const tmdbUrlProp = props.tmdb_url as { url?: string } | undefined
+        const urlProp = props.url as { url?: string } | undefined
 
         const title = titleProp?.title?.[0]?.plain_text ?? 'Untitled'
         const itemType = typeProp?.select?.name ?? ''
         const rating = ratingProp?.number ?? 0
-        const tmdbUrlRaw = tmdbUrlProp?.url ?? ''
+        const urlRaw = urlProp?.url ?? ''
 
         const workData: LibraryItem = {
           id: page.id,
@@ -78,14 +120,25 @@ export async function fetchAllLibraryItems(): Promise<LibraryItem[]> {
           externalUrl: null,
         }
 
-        if (tmdbUrlRaw) {
-          const parsedTmdbDetail = parseTmdbUrl(tmdbUrlRaw)
-          if (parsedTmdbDetail) {
-            const tmdb = await getTmdbDetails(parsedTmdbDetail.type, parsedTmdbDetail.id)
-            workData.title = tmdb?.title ?? workData.title
-            workData.imageUrl = tmdb?.posterUrl ?? null
-            workData.releaseDate = tmdb?.releaseDate ?? ''
-            workData.externalUrl = tmdb?.url ?? null
+        if (urlRaw) {
+          if (itemType === 'tv' || itemType === 'movie') {
+            const parsed = parseTmdbUrl(urlRaw)
+            if (parsed) {
+              const tmdb = await getTmdbDetails(parsed.type, parsed.id)
+              workData.title = tmdb?.title ?? workData.title
+              workData.imageUrl = tmdb?.posterUrl ?? null
+              workData.releaseDate = tmdb?.releaseDate ?? ''
+              workData.externalUrl = tmdb?.url ?? null
+            }
+          } else if (itemType === 'book') {
+            const mangaId = parseMangaDexUrl(urlRaw)
+            if (mangaId) {
+              const manga = await getMangaDexDetails(mangaId)
+              workData.title = manga?.title ?? workData.title
+              workData.imageUrl = manga?.coverUrl ?? null
+              workData.releaseDate = manga?.startDate ?? ''
+              workData.externalUrl = manga?.url ?? null
+            }
           }
         }
 

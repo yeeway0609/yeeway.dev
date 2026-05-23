@@ -48,6 +48,17 @@ export interface TmdbDetails {
   releaseDate: string
 }
 
+export interface MangaDexDetails {
+  /** 映射到 LibraryItem 的 title */
+  title: string
+  /** 映射到 LibraryItem 的 externalUrl */
+  url: string
+  /** 映射到 LibraryItem 的 imageUrl */
+  coverUrl: string | null
+  /** 映射到 LibraryItem 的 releaseDate */
+  startDate: string
+}
+
 export interface LibraryItem {
   id: string
   title: string
