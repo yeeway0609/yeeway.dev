@@ -1,11 +1,11 @@
 <script setup lang="ts">
-useSeoMeta({ title: '愛用工具' })
-
 const { data: page } = await useAsyncData('pages-uses', () => queryCollection('pages').path('/pages/uses').first())
 
 if (!page.value) {
   throw createError({ statusCode: 404, statusMessage: '[uses] 找不到 content/pages/uses.md', fatal: true })
 }
+
+useSeoMeta({ title: '愛用工具' })
 </script>
 
 <template>

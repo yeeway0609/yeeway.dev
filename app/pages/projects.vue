@@ -1,6 +1,4 @@
 <script setup lang="ts">
-useSeoMeta({ title: '專案作品' })
-
 const { data, error } = await useAsyncData('projects', async () => {
   try {
     return await queryCollection('projects').first()
@@ -14,6 +12,8 @@ const { data, error } = await useAsyncData('projects', async () => {
 if (error.value || !data.value?.items.length) {
   throw createError({ statusCode: 500, statusMessage: '[projects] 讀取 content/projects.yml 失敗', fatal: true })
 }
+
+useSeoMeta({ title: '專案作品' })
 </script>
 
 <template>

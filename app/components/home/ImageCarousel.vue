@@ -31,12 +31,12 @@ const sizedImages = IMAGES.map(image => ({
 const carousel = useTemplateRef<ComponentPublicInstance>('carousel')
 const overflowWidth = ref(0)
 
+const dragConstraints = computed(() => ({ right: 0, left: -overflowWidth.value }))
+
 useResizeObserver(carousel, () => {
   const el = unrefElement(carousel)
   if (el instanceof HTMLElement) overflowWidth.value = Math.max(0, el.scrollWidth - el.offsetWidth)
 })
-
-const dragConstraints = computed(() => ({ right: 0, left: -overflowWidth.value }))
 </script>
 
 <template>

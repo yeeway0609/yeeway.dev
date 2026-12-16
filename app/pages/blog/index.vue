@@ -1,6 +1,4 @@
 <script setup lang="ts">
-useSeoMeta({ title: '部落格' })
-
 const route = useRoute()
 
 const { data: posts, error } = await useAsyncData('blog-posts', async () => {
@@ -19,6 +17,8 @@ const { data: posts, error } = await useAsyncData('blog-posts', async () => {
 if (error.value) {
   throw createError({ statusCode: 500, statusMessage: '[blog] 讀取文章列表失敗', fatal: true })
 }
+
+useSeoMeta({ title: '部落格' })
 
 const tags = computed(() => {
   const allTags = posts.value?.flatMap(post => post.tags) ?? []

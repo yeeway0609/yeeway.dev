@@ -23,9 +23,9 @@ const ICON_MAP: Readonly<Record<string, string>> = {
 }
 const DEFAULT_ICON = 'lineicons:code-1'
 
-const icon = computed(() => (language && ICON_MAP[language]) || DEFAULT_ICON)
-
 const { copy, copied } = useClipboard({ copiedDuring: 2000 })
+
+const icon = computed(() => (language && ICON_MAP[language]) || DEFAULT_ICON)
 
 async function handleCopy() {
   try {

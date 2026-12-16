@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { LocationQueryValue } from 'vue-router'
 
-useSeoMeta({ title: '收藏清單' })
+const RATING_LABELS: ReadonlyMap<string, string> = new Map(RATING_OPTIONS.map(option => [option.value, option.label]))
 
 const route = useRoute()
 
@@ -13,9 +13,7 @@ if (error.value) {
   throw createError({ statusCode: 500, statusMessage: '[library] 讀取收藏清單失敗', fatal: true })
 }
 
-function getFirstValue(value: LocationQueryValue | LocationQueryValue[] | undefined) {
-  return (Array.isArray(value) ? value[0] : value) ?? undefined
-}
+useSeoMeta({ title: '收藏清單' })
 
 // 預渲染時沒有 query，掛載後才套用篩選，所以不會 hydration mismatch
 const filters = computed(() => {
@@ -29,8 +27,6 @@ const filters = computed(() => {
   }
 })
 
-const RATING_LABELS: ReadonlyMap<string, string> = new Map(RATING_OPTIONS.map(option => [option.value, option.label]))
-
 const filteredItems = computed(() => {
   const { type, rating, title } = filters.value
   const ratingFilter = rating === undefined ? undefined : Number(rating)
@@ -43,6 +39,10 @@ const filteredItems = computed(() => {
     return matchesType && matchesRating && matchesTitle
   })
 })
+
+function getFirstValue(value: LocationQueryValue | LocationQueryValue[] | undefined) {
+  return (Array.isArray(value) ? value[0] : value) ?? undefined
+}
 </script>
 
 <template>

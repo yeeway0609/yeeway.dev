@@ -3,6 +3,15 @@ const AVATAR_URL = '/assets/avatar-cartoon.png'
 const POLL_INTERVAL = 5_000
 const MARQUEE_MAX_WIDTH = 240 // 對應 max-w-60
 
+const AUDIO_BARS = [
+  createAudioBar('M6 6v11', 'M6 10v3', 1.5),
+  createAudioBar('M10 3v18', 'M10 9v5', 1),
+  createAudioBar('M14 8v7', 'M14 6v11', 0.8),
+  createAudioBar('M18 5v13', 'M18 7v9', 1.5),
+]
+
+const [DefineTrackLink, ReuseTrackLink] = createReusableTemplate()
+
 // 只在 client 抓，避免 prerender 時把當下的播放狀態烤進 HTML
 const { data: nowPlaying, refresh } = useFetch('/api/now-playing', {
   key: 'now-playing',
@@ -16,30 +25,8 @@ const { pause, resume } = useIntervalFn(() => refresh(), POLL_INTERVAL, {
   immediateCallback: true,
 })
 
-onMounted(() => {
-  if (visibility.value === 'visible') resume()
-})
-
-watch(visibility, (state) => {
-  if (state === 'visible') resume()
-  else pause()
-})
-
 const contentRef = useTemplateRef('content')
 const needsScroll = ref(false)
-
-useResizeObserver(contentRef, ([entry]) => {
-  if (entry) needsScroll.value = entry.target.scrollWidth > MARQUEE_MAX_WIDTH
-})
-
-const [DefineTrackLink, ReuseTrackLink] = createReusableTemplate()
-
-const AUDIO_BARS = [
-  createAudioBar('M6 6v11', 'M6 10v3', 1.5),
-  createAudioBar('M10 3v18', 'M10 9v5', 1),
-  createAudioBar('M14 8v7', 'M14 6v11', 0.8),
-  createAudioBar('M18 5v13', 'M18 7v9', 1.5),
-]
 
 function createAudioBar(d: string, peak: string, duration: number) {
   return {
@@ -53,6 +40,19 @@ function createAudioBar(d: string, peak: string, duration: number) {
     },
   }
 }
+
+watch(visibility, (state) => {
+  if (state === 'visible') resume()
+  else pause()
+})
+
+useResizeObserver(contentRef, ([entry]) => {
+  if (entry) needsScroll.value = entry.target.scrollWidth > MARQUEE_MAX_WIDTH
+})
+
+onMounted(() => {
+  if (visibility.value === 'visible') resume()
+})
 </script>
 
 <template>

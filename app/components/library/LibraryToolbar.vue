@@ -10,13 +10,13 @@ type LibraryToolbarProps = {
 
 const props = defineProps<LibraryToolbarProps>()
 
+const TYPE_TABS = LIBRARY_TYPE_OPTIONS.map(({ value, label }) => ({ value, label }))
+const RATING_ITEMS = [{ value: 'all', label: '不限評分' }, ...RATING_OPTIONS]
+
 const route = useRoute()
 const router = useRouter()
 
 const titleInput = ref(props.title)
-
-const TYPE_TABS = LIBRARY_TYPE_OPTIONS.map(({ value, label }) => ({ value, label }))
-const RATING_ITEMS = [{ value: 'all', label: '不限評分' }, ...RATING_OPTIONS]
 
 function handleTypeChange(value: string | number) {
   router.push({ query: { ...route.query, type: String(value), rating: undefined } })

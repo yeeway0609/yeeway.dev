@@ -2,6 +2,7 @@
 import { useScroll } from 'motion-v'
 
 const route = useRoute()
+const { scrollYProgress } = useScroll()
 
 const { data: post, error } = await useAsyncData(`blog-post:${route.path}`, () =>
   queryCollection('blog')
@@ -35,10 +36,9 @@ useSeoMeta({
   articleTag: tags,
 })
 
-const tocLinks = computed(() => post.value?.body.toc?.links ?? [])
 const isTocOpen = ref(false)
 
-const { scrollYProgress } = useScroll()
+const tocLinks = computed(() => post.value?.body.toc?.links ?? [])
 </script>
 
 <template>
