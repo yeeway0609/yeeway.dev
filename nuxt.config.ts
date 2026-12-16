@@ -8,7 +8,6 @@ export default defineNuxtConfig({
     '@nuxt/fonts',
     '@nuxt/icon',
     '@nuxt/image',
-    '@nuxt/scripts',
     '@nuxtjs/color-mode',
     '@nuxtjs/robots',
     '@nuxtjs/sitemap',
@@ -144,14 +143,6 @@ export default defineNuxtConfig({
     // /blog?tag=X 會被 crawler 抓到，但含 '?' 的路由不會寫入硬碟，只是白白浪費建置時間
     ignore: ['/blog?'],
     routes: ['/', '/blog', '/about', '/uses', '/projects', '/library', '/feed.xml'],
-  },
-
-  scripts: {
-    registry: {
-      // 要明確指定 trigger 才會全站自動載入，否則只會註冊 composable
-      // proxy: false 讓 GA 直接送到 Google，不經 Worker 轉送，省請求數也保留訪客地區資訊
-      googleAnalytics: { id: 'G-CCEVLQFSHY', trigger: 'onNuxtReady', proxy: false },
-    },
   },
 
   shadcn: {
