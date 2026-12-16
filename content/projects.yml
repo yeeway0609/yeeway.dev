@@ -1,0 +1,168 @@
+items:
+  - title: ARX 企業 AI 應用
+    description: ARDGE ARX-100 地端 AI 伺服器上的企業應用，包含知識庫 AI 聊天機器人 ARGENT、OCR 文件解析 PreciseMD、影音逐字稿 ScribeSTT 與大量文件 AI 搜尋 DocLake。
+    imageURL: /assets/projects/ardge-arx-apps.jpeg
+    responsibilities: 主要開發
+    websiteTitle: ardge.com
+    websiteURL: https://ardge.com/products/arx-100
+    githubTitle: null
+    githubURL: null
+    articleTitle: null
+    articleURL: null
+    tags:
+      - ARDGE
+      - Private AI
+
+  - title: DevFest Taipei 2025 活動網站
+    description: GDG Taipei 主辦的年度開發者大會官方網站，包含議程表、講者列表、平面圖與籌備團隊介紹。
+    imageURL: /assets/projects/devfest-taipei-2025.jpeg
+    responsibilities: 主要開發
+    websiteTitle: devfest-taipei.gdg.tw
+    websiteURL: https://devfest-taipei.gdg.tw/2025/
+    githubTitle: gdg-twhk/2025
+    githubURL: https://github.com/gdg-twhk/2025
+    tags:
+      - GDG Taipei
+      - Next.js
+      - Motion
+
+  - title: 捷伴旅行
+    description: 2025 捷運盃黑客松作品，以直覺化介面與 AI 智慧導引改善北捷 App，提供 2.5D 站內地圖與 AI 圖片辨識的在地嚮導。
+    imageURL: /assets/projects/taipei-metro-travel.jpeg
+    responsibilities: 前端開發
+    websiteTitle: null
+    websiteURL: null
+    githubTitle: taipei-metro-travel
+    githubURL: https://github.com/yeeway0609/taipei-metro-travel
+    articleTitle: null
+    articleURL: null
+    awardTitle: 台北捷運黑客松 第四名
+    awardURL: https://assets.yeeway.dev/slides/taipei-metro-travel.pdf
+    tags:
+      - Hackathon
+      - Next.js
+      - Three.js
+
+  - title: Artist2Playlist for Spotify
+    description: 一鍵將任何歌手的所有歌曲轉換成播放清單，以解決這個官方沒有提供的功能。
+    imageURL: /assets/projects/artist-2-playlist.png
+    responsibilities: 前端開發（一人專案）
+    websiteTitle: artist2playlist.yeeway.dev
+    websiteURL: https://artist2playlist.yeeway.dev
+    githubTitle: artist-2-playlist
+    githubURL: https://github.com/yeeway0609/artist-2-playlist
+    articleTitle: null
+    articleURL: null
+    tags:
+      - Next.js
+      - Spotify API
+      - Tailwind CSS
+
+  - title: 星宇航空 - 台灣溫度
+    description: 以「台灣溫度」為品牌核心的多語系互動網站，透過三個直覺式問題挑選牌卡，產生專屬的台灣溫度與個人化影片。
+    imageURL: /assets/projects/starlux-warmth-of-taiwan.jpeg
+    responsibilities: 前端開發
+    websiteTitle: null
+    websiteURL: null
+    githubTitle: null
+    githubURL: null
+    articleTitle: 作品集介紹
+    articleURL: https://www.boring-lab.com/work/starluxtw-thewarmthoftaiwan
+    tags:
+      - BORING Design
+
+  - title: 蛇年光雕投影
+    description: 透過光雕投影技術，將建築物轉化為互動式的遊戲場景，讓民眾透過手機即可遊玩巨大版貪食蛇。
+    imageURL: /assets/projects/year-of-snake.png
+    responsibilities: Web App 前端開發
+    websiteTitle: null
+    websiteURL: null
+    githubTitle: null
+    githubURL: null
+    articleTitle: 作品集介紹
+    articleURL: https://www.boring-lab.com/work/intertrend
+    tags:
+      - BORING Design
+      - React
+      - Game
+
+  - title: 台新銀行 2024 金融科技展
+    description: '四大家族的召喚: 運用生成式 AI 技術打造 MBTI 心理測驗 Web App，具備即時題目生成功能。'
+    imageURL: /assets/projects/tsib-fintech.png
+    responsibilities: Web App 前後端開發
+    websiteTitle: null
+    websiteURL: null
+    githubTitle: null
+    githubURL: null
+    articleTitle: 作品集介紹
+    articleURL: https://www.boring-lab.com/work/tai-xin-yin-xing-2024jin-rong
+    tags:
+      - BORING Design
+      - React
+      - Firebase
+      - GenAI
+      - Three.js
+      - Animation
+
+  - title: Architecture For Dog 官方網站
+    description: AFD 計畫為日本設計大師 原研哉 所策劃的全球性展覽，設計出富有創意的狗屋。
+    imageURL: /assets/projects/afd.png
+    responsibilities: 前端開發
+    websiteTitle: architecturefordogs.com
+    websiteURL: https://architecturefordogs.com/
+    githubTitle: null
+    githubURL: null
+    articleTitle: 作品集介紹
+    articleURL: https://www.boring-lab.com/work/afd
+    awardTitle: 金點設計獎
+    awardURL: https://goldenpin.org.tw/goldenpin/zh-TW/winners/3201
+    tags:
+      - BORING Design
+      - Next.js
+      - Motion
+
+  - title: 成功大學單車節 2024 活動網站
+    description: 帶領團隊完成網站架設，並成功吸引超過 10,000 名使用者。
+    imageURL: /assets/projects/ncku-bike-festival.jpeg
+    responsibilities: Tech PM、前端開發
+    websiteTitle: bike-festival-17th.vercel.app
+    websiteURL: https://bike-festival-17th.vercel.app
+    githubTitle: BikeFestival17th-Frontend
+    githubURL: https://github.com/gdsc-ncku/BikeFestival17th-Frontend
+    articleTitle: null
+    articleURL: null
+    tags:
+      - GDSC NCKU
+      - Vue
+      - Tailwind CSS
+
+  - title: GDSC NCKU Forum 活動網站
+    description: Code to goal, Fuel your soul!
+    imageURL: /assets/projects/gdsc-ncku-foum.png
+    responsibilities: 前端開發（一人專案）
+    websiteTitle: gdsc-ncku-forum-2024.vercel.app
+    websiteURL: https://gdsc-ncku-forum-2024.vercel.app/
+    githubTitle: gdsc-ncku-forum-2024
+    githubURL: https://github.com/gdsc-ncku/gdsc-ncku-forum-2024
+    articleTitle: GDSC NCKU 經營心得
+    articleURL: /blog/gdsc-journey
+    tags:
+      - GDSC NCKU
+      - Next.js
+      - Tailwind CSS
+
+contributions:
+  - repo: nuxt-content/docus
+    repoURL: https://github.com/nuxt-content/docus
+    description: Nuxt 官方的文件網站主題，新增繁體中文語系，並修正含連字號的語系代碼無法使用的問題。
+    pulls:
+      - title: '#1426 新增 zh-TW 語系'
+        url: https://github.com/nuxt-content/docus/pull/1426
+      - title: '#1434 支援含連字號的語系代碼'
+        url: https://github.com/nuxt-content/docus/pull/1434
+  - repo: jackwener/OpenCLI
+    repoURL: https://github.com/jackwener/OpenCLI
+    description: 新增 Pinterest adapter suite，讓 OpenCLI 可以操作 Pinterest。
+    pulls:
+      - title: '#2177 新增 Pinterest adapter suite'
+        url: https://github.com/jackwener/OpenCLI/pull/2177

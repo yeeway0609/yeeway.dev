@@ -1,0 +1,189 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Vite root 是 app/，要手動加入 content/ 才會掃到 markdown 裡寫的 class */
+@source '../../../content';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --breakpoint-xs: 30rem; /* 480px */
+
+  --font-sans: Nunito, sans-serif;
+  --font-mono: Commit Mono, monospace;
+
+  --spacing-header: 4rem;
+
+  --animate-badge-popup: badge-popup 3s;
+  --animate-img-loading: img-loading 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-song-marquee: marquee-scroll 16s linear infinite;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+}
+
+:root {
+  --radius: 0.625rem;
+
+  --background: hsl(231 9.6% 99.05%); /* #FCFCFD */
+  --foreground: hsl(231 45.8% 10.53%);
+  --border: hsl(214.3 31.8% 91.4%);
+  --input: hsl(214.3 31.8% 91.4%);
+  --ring: hsl(231 96% 65%);
+  --primary: hsl(231 96% 65%);
+  --primary-foreground: hsl(231 9.6% 99.05%);
+  --secondary: hsl(231 48% 74.3%);
+  --secondary-foreground: hsl(231 9.6% 8.1%);
+  --muted: hsl(231 9.6% 99.05%);
+  --muted-foreground: hsl(215.4 16.3% 46.9%);
+  --accent: hsl(231 9.6% 99.05%);
+  --accent-foreground: hsl(231 9.6% 8.1%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(231 9.6% 99.05%);
+  --card: hsl(228 31.6% 97.3%);
+  --card-foreground: hsl(231 45.8% 10.53%);
+  --popover: hsl(228 31.6% 97.3%);
+  --popover-foreground: hsl(231 45.8% 10.53%);
+}
+
+.dark {
+  --background: hsl(231 62.4% 6.48%); /* #06091b */
+  --foreground: hsl(231 9.6% 99.05%);
+  --border: hsl(231 48% 24.3%);
+  --input: hsl(231 48% 24.3%);
+  --ring: hsl(231 96% 81%);
+  --primary: hsl(231 96% 81%); /* #a0aefd */
+  --primary-foreground: hsl(231 9.6% 8.1%);
+  --secondary: hsl(231 48% 24.3%); /* #20295c */
+  --secondary-foreground: hsl(231 9.6% 99.05%);
+  --muted: hsl(231 48% 24.3%);
+  --muted-foreground: hsl(231 9.6% 58.1%);
+  --accent: hsl(231 48% 24.3%);
+  --accent-foreground: hsl(231 9.6% 99.05%);
+  --destructive: hsl(0 62.8% 30.6%);
+  --destructive-foreground: hsl(231 9.6% 99.05%);
+  --card: hsl(231 45.8% 10.53%);
+  --card-foreground: hsl(231 9.6% 99.05%);
+  --popover: hsl(231 45.8% 10.53%);
+  --popover-foreground: hsl(231 9.6% 99.05%);
+}
+
+@layer base {
+  * {
+    @apply border-border overscroll-none scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground bg-repeat;
+    background-image: url(/assets/noise-texture.png);
+  }
+}
+
+@layer components {
+  .layout-container {
+    @apply mx-auto w-full max-w-7xl px-4 md:px-18;
+  }
+
+  .page-title {
+    @apply pt-6 text-3xl font-bold tracking-wide lg:pt-12;
+  }
+
+  .page-sub-title {
+    @apply text-muted-foreground mt-3 pb-8 text-base;
+  }
+
+  .content-text {
+    @apply text-foreground text-base leading-normal break-words sm:text-lg;
+  }
+
+  .link {
+    @apply cursor-pointer font-bold text-blue-400 underline underline-offset-4 hover:text-blue-600;
+  }
+}
+
+@layer utilities {
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .marquee-fade-edges {
+    mask-image: linear-gradient(to right, transparent 0, black 8px, black calc(100% - 8px), transparent 100%);
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, black 8px, black calc(100% - 8px), transparent 100%);
+    -webkit-mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+  }
+}
+
+@keyframes badge-popup {
+  0% {
+    scale: 0.1;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.13, 1.53, 0.12, 0.98);
+  }
+
+  16.67%,
+  83.33% {
+    scale: 1;
+    opacity: 1;
+    transform: translateY(-27px);
+  }
+
+  100% {
+    scale: 0;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes img-loading {
+  0%,
+  100% {
+    background-color: var(--muted);
+  }
+
+  50% {
+    background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+  }
+}

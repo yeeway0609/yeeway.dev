@@ -1,0 +1,11 @@
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  sharp: true
+  unrs-resolver: false
+  workerd: true
+permissions:
+  '@nuxtjs/robots':
+    skills: false
+  '@nuxtjs/sitemap':
+    skills: false

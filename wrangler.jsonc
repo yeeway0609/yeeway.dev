@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yeeway-dev",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "yeeway-dev-content", "database_id": "a7bc83f9-70ae-4cb3-bb79-b948a9498a6c" }
+  ],
+  "observability": { "enabled": true }
+}
