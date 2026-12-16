@@ -6,7 +6,7 @@ import { listLibraryItems } from '#server/lib/library/repository'
 export default defineEventHandler(async (event): Promise<LibraryItem[]> => {
   try {
     const items = await listLibraryItems(getCloudflareEnv(event.context).DB)
-    // 排程每小時同步一次，瀏覽器快取 5 分鐘就夠新
+    // 排程每天同步一次，瀏覽器快取 5 分鐘就夠新
     setResponseHeader(event, 'Cache-Control', 'public, max-age=300')
     return items
   }

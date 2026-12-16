@@ -9,7 +9,7 @@
     { "binding": "R2_ASSETS", "bucket_name": "yeeway-dev-assets" }
   ],
   // 對應 nuxt.config.ts 的 nitro.scheduledTasks
-  "triggers": { "crons": ["0 * * * *"] },
+  "triggers": { "crons": ["0 19 * * *"] },
   "workers_dev": true,
   "routes": [
     { "pattern": "yeeway.dev", "custom_domain": true },

@@ -96,7 +96,8 @@ export default defineNuxtConfig({
     },
     experimental: { tasks: true },
     // cron 也要寫進 wrangler.jsonc 的 triggers，Cloudflare 才會在這個時間呼叫 Worker
-    scheduledTasks: { '0 * * * *': ['library:sync'] },
+    // 每天 UTC 19:00（台灣凌晨 3 點）同步一次
+    scheduledTasks: { '0 19 * * *': ['library:sync'] },
   },
 
   typescript: {
