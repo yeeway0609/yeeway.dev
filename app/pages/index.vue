@@ -30,47 +30,43 @@ const SOCIAL_LINKS = [
         時不時會數位 FOMO，但我努力跟上大時代與台北市的步調
       </p>
 
-      <TooltipProvider :delay-duration="0">
-        <div class="mt-4 flex items-center justify-center space-x-4 lg:mt-7">
-          <Tooltip
-            v-for="link in SOCIAL_LINKS"
-            :key="link.name"
+      <div class="mt-4 flex items-center justify-center space-x-4 lg:mt-7">
+        <UTooltip
+          v-for="link in SOCIAL_LINKS"
+          :key="link.name"
+          :text="link.name"
+          :delay-duration="0"
+        >
+          <a
+            class="text-zinc-600 transition-colors hover:text-zinc-400 dark:text-zinc-400 dark:hover:text-zinc-200"
+            :href="link.href"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-label="link.name"
           >
-            <TooltipTrigger as-child>
-              <a
-                class="text-zinc-600 transition-colors hover:text-zinc-400 dark:text-zinc-400 dark:hover:text-zinc-200"
-                :href="link.href"
-                target="_blank"
-                rel="noopener noreferrer"
-                :aria-label="link.name"
-              >
-                <Icon
-                  :name="link.icon"
-                  :class="link.iconClass"
-                />
-              </a>
-            </TooltipTrigger>
-            <TooltipContent class="bg-card text-card-foreground">
-              <p>{{ link.name }}</p>
-            </TooltipContent>
-          </Tooltip>
-        </div>
-      </TooltipProvider>
+            <Icon
+              :name="link.icon"
+              :class="link.iconClass"
+            />
+          </a>
+        </UTooltip>
+      </div>
 
       <div class="my-6 flex justify-center space-x-5">
-        <Button as-child>
-          <NuxtLink to="/blog">
-            閱讀文章
-          </NuxtLink>
-        </Button>
-        <Button
-          variant="outline"
-          as-child
+        <UButton
+          to="/blog"
+          size="lg"
         >
-          <NuxtLink to="/about">
-            關於我
-          </NuxtLink>
-        </Button>
+          閱讀文章
+        </UButton>
+        <UButton
+          to="/about"
+          size="lg"
+          color="neutral"
+          variant="outline"
+        >
+          關於我
+        </UButton>
       </div>
 
       <h2 class="mt-16 mb-2 flex items-center justify-center space-x-2 text-2xl font-bold">

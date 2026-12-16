@@ -23,8 +23,10 @@ useSeoMeta({
 </script>
 
 <template>
-  <NuxtLoadingIndicator color="var(--primary)" />
-  <NuxtLayout>
-    <NuxtPage />
-  </NuxtLayout>
+  <UApp>
+    <NuxtLoadingIndicator color="var(--primary)" />
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+  </UApp>
 </template>

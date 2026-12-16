@@ -25,7 +25,10 @@ const links = computed<ProjectLink[]>(() =>
 </script>
 
 <template>
-  <Card class="flex w-full max-w-80 flex-col gap-2 overflow-clip pt-0 sm:h-[450px] md:max-w-none">
+  <UCard
+    class="flex w-full max-w-80 flex-col sm:h-[450px] md:max-w-none"
+    :ui="{ body: 'flex flex-1 flex-col gap-2 p-0 pb-6 sm:p-0 sm:pb-6' }"
+  >
     <div class="relative mb-3 aspect-5/3 h-[180px] shrink-0 overflow-clip rounded-t-lg object-cover">
       <NuxtImg
         class="size-full object-cover"
@@ -38,15 +41,15 @@ const links = computed<ProjectLink[]>(() =>
         loading="lazy"
       />
     </div>
-    <CardHeader class="px-4">
-      <CardTitle class="text-base">
+    <div class="flex flex-col gap-1.5 px-4">
+      <div class="text-base leading-none font-semibold">
         {{ project.title }}
-      </CardTitle>
-      <CardDescription>
+      </div>
+      <div class="text-sm text-muted-foreground">
         {{ project.description }}
-      </CardDescription>
-    </CardHeader>
-    <CardContent class="mt-auto space-y-2 px-4 text-sm">
+      </div>
+    </div>
+    <div class="mt-auto space-y-2 px-4 text-sm">
       <div
         v-for="link in links"
         :key="link.icon"
@@ -64,15 +67,15 @@ const links = computed<ProjectLink[]>(() =>
           {{ link.title }}
         </NuxtLink>
       </div>
-    </CardContent>
-    <CardFooter class="mt-4 flex-wrap gap-2 px-4">
-      <Badge
+    </div>
+    <div class="mt-4 flex flex-wrap items-center gap-2 px-4">
+      <UBadge
         v-for="tag in project.tags"
         :key="tag"
-        class="font-bold"
+        variant="soft"
       >
         {{ tag }}
-      </Badge>
-    </CardFooter>
-  </Card>
+      </UBadge>
+    </div>
+  </UCard>
 </template>

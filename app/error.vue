@@ -31,12 +31,12 @@ function handleGoHome() {
       <p class="mt-5 mb-10 text-muted-foreground">
         {{ errorMessage }}
       </p>
-      <Button
-        class="cursor-pointer"
+      <UButton
+        size="lg"
         @click="handleGoHome"
       >
         回到首頁
-      </Button>
+      </UButton>
     </main>
   </NuxtLayout>
 </template>

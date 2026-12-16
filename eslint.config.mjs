@@ -4,15 +4,11 @@ import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt(
   {
-    ignores: ['app/components/ui/**'],
-  },
-  {
     files: ['**/*.{ts,vue}'],
     plugins: { 'better-tailwindcss': betterTailwindcss },
     settings: {
       'better-tailwindcss': {
         entryPoint: 'app/assets/css/main.css',
-        callees: ['cn', 'cva', 'clsx'],
       },
     },
     rules: {

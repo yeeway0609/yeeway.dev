@@ -4,7 +4,7 @@
 
 - Nuxt 4, Vue 3, TypeScript
 - Nuxt Content
-- Tailwind CSS v4, shadcn-vue
+- Tailwind CSS v4, Nuxt UI
 - Cloudflare Workers
 
 ## Development

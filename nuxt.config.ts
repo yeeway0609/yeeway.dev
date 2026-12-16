@@ -1,5 +1,3 @@
-import tailwindcss from '@tailwindcss/vite'
-
 export default defineNuxtConfig({
 
   modules: [
@@ -8,12 +6,12 @@ export default defineNuxtConfig({
     '@nuxt/fonts',
     '@nuxt/icon',
     '@nuxt/image',
+    '@nuxt/ui',
     '@nuxtjs/color-mode',
     '@nuxtjs/robots',
     '@nuxtjs/sitemap',
     '@vueuse/nuxt',
     'motion-v/nuxt',
-    'shadcn-nuxt',
   ],
 
   $development: {
@@ -101,10 +99,6 @@ export default defineNuxtConfig({
     scheduledTasks: { '0 * * * *': ['library:sync'] },
   },
 
-  vite: {
-    plugins: [tailwindcss()],
-  },
-
   typescript: {
     // content.config.ts 不在 Nuxt 預設的任何 tsconfig 範圍內，併進 node 設定才會被型別檢查
     nodeTsConfig: {
@@ -148,9 +142,9 @@ export default defineNuxtConfig({
     routes: ['/', '/blog', '/about', '/uses', '/projects', '/feed.xml'],
   },
 
-  shadcn: {
-    prefix: '',
-    componentDir: './app/components/ui',
+  ui: {
+    // 部落格文章沿用自己的 Prose 元件與排版，不套 Nuxt UI 的
+    prose: false,
   },
 
   sitemap: {

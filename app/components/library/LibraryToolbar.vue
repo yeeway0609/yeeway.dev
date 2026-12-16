@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { AcceptableValue } from 'reka-ui'
 import type { LibraryType } from '#shared/utils/constants'
 
 type LibraryToolbarProps = {
@@ -16,15 +15,15 @@ const router = useRouter()
 
 const titleInput = ref(props.title)
 
-// reka-ui 的 SelectValue 要等選單項目掛載後才知道 label，SSR 時會是空的，所以自己算
-const ratingLabel = computed(() => RATING_OPTIONS.find(option => option.value === props.rating)?.label ?? '不限評分')
+const TYPE_TABS = LIBRARY_TYPE_OPTIONS.map(({ value, label }) => ({ value, label }))
+const RATING_ITEMS = [{ value: 'all', label: '不限評分' }, ...RATING_OPTIONS]
 
 function handleTypeChange(value: string | number) {
   router.push({ query: { ...route.query, type: String(value), rating: undefined } })
 }
 
-function handleRatingChange(value: AcceptableValue) {
-  router.push({ query: { ...route.query, rating: value === 'all' ? undefined : String(value) } })
+function handleRatingChange(value: string) {
+  router.push({ query: { ...route.query, rating: value === 'all' ? undefined : value } })
 }
 
 // 網址從外部改變時（上一頁、hydration 後套用 query）同步輸入框
@@ -43,53 +42,28 @@ watchDebounced(titleInput, (value) => {
 <template>
   <div class="flex w-full flex-wrap items-center justify-between gap-4">
     <div class="flex flex-wrap items-center gap-4">
-      <Tabs
+      <UTabs
         :model-value="type"
+        :items="TYPE_TABS"
+        :content="false"
         @update:model-value="handleTypeChange"
-      >
-        <TabsList>
-          <TabsTrigger
-            v-for="option in LIBRARY_TYPE_OPTIONS"
-            :key="option.value"
-            :value="option.value"
-          >
-            {{ option.label }}
-          </TabsTrigger>
-        </TabsList>
-      </Tabs>
+      />
 
-      <Select
+      <USelect
+        class="w-30"
         :model-value="rating ?? 'all'"
+        :items="RATING_ITEMS"
+        aria-label="評分篩選"
         @update:model-value="handleRatingChange"
-      >
-        <SelectTrigger
-          class="w-30 text-xs"
-          aria-label="評分篩選"
-        >
-          <SelectValue>{{ ratingLabel }}</SelectValue>
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="all">
-            不限評分
-          </SelectItem>
-          <SelectItem
-            v-for="option in RATING_OPTIONS"
-            :key="option.value"
-            :value="option.value"
-          >
-            {{ option.label }}
-          </SelectItem>
-        </SelectContent>
-      </Select>
+      />
     </div>
 
-    <Input
+    <UInput
+      v-model="titleInput"
       class="max-w-60"
       type="search"
       placeholder="Search by title..."
       aria-label="Search by title"
-      :model-value="titleInput"
-      @update:model-value="titleInput = String($event)"
     />
   </div>
 </template>

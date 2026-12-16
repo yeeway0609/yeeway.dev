@@ -35,29 +35,9 @@ useSeoMeta({
   articleTag: tags,
 })
 
-// EXPLAIN: Nuxt Content 的目錄是巢狀結構（h3 在 h2 的 children 內），攤平後交給目錄元件
-const tocLinks = computed(() =>
-  (post.value?.body.toc?.links ?? []).flatMap(({ children = [], ...link }) => [link, ...children]),
-)
+const tocLinks = computed(() => post.value?.body.toc?.links ?? [])
+const isTocOpen = ref(false)
 
-const activeHeadingId = ref('')
-const headingElements = shallowRef<HTMLElement[]>([])
-
-onMounted(() => {
-  headingElements.value = tocLinks.value
-    .map(link => document.getElementById(link.id))
-    .filter(element => element !== null)
-})
-
-useIntersectionObserver(
-  headingElements,
-  (entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) activeHeadingId.value = entry.target.id
-    }
-  },
-  { rootMargin: '-64px 0px -30% 0px' }, // EXPLAIN: 64px 是 Header 的高度
-)
 const { scrollYProgress } = useScroll()
 </script>
 
@@ -70,14 +50,38 @@ const { scrollYProgress } = useScroll()
       class="fixed inset-x-0 top-header z-50 h-[1.5px] origin-left bg-primary"
       :style="{ scaleX: scrollYProgress }"
     />
-    <BlogMobileTableOfContents
-      v-if="tocLinks.length"
-      :links="tocLinks"
-      :active-id="activeHeadingId"
-    />
+    <div class="mx-auto flex w-full max-w-(--ui-container) flex-col lg:flex-row lg:items-start lg:justify-between lg:gap-10 lg:px-8">
+      <UContentToc
+        v-if="tocLinks.length"
+        v-model:open="isTocOpen"
+        class="mx-0 bg-default sm:mx-0 lg:order-last lg:shrink-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none"
+        title="目錄"
+        :ui="{ container: 'pt-3.5 pb-2 sm:pt-3.5 sm:pb-2' }"
+        :links="tocLinks"
+        highlight
+        @move="isTocOpen = false"
+      >
+        <template #leading>
+          <Icon
+            class="size-4 shrink-0"
+            name="quill:list"
+          />
+        </template>
+        <template #bottom>
+          <a
+            class="flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
+            href="#"
+          >
+            <Icon
+              class="mr-1.5 size-4"
+              name="icon-park-outline:arrow-circle-up"
+            />
+            回到頂端
+          </a>
+        </template>
+      </UContentToc>
 
-    <div class="layout-container flex items-start justify-between gap-10">
-      <div class="w-full max-w-3xl">
+      <div class="w-full max-w-3xl px-4 sm:px-6 lg:px-0">
         <h1 class="mt-4 mb-2 text-2xl font-bold break-all sm:mt-8 sm:text-3xl/tight sm:break-normal">
           {{ post.title }}
         </h1>
@@ -95,13 +99,14 @@ const { scrollYProgress } = useScroll()
             :datetime="post.publishedOn"
             v-bind="DATE_FORMAT"
           />
-          <Badge
+          <UBadge
             v-for="tag in post.tags"
             :key="tag"
-            class="mr-2 px-1.5 py-px text-xs font-medium"
+            class="mr-2"
+            variant="soft"
           >
             #{{ tag }}
-          </Badge>
+          </UBadge>
         </div>
         <NuxtImg
           v-if="post.coverImageUrl"
@@ -122,11 +127,6 @@ const { scrollYProgress } = useScroll()
           <ContentRenderer :value="post" />
         </article>
       </div>
-
-      <BlogTableOfContents
-        :links="tocLinks"
-        :active-id="activeHeadingId"
-      />
     </div>
   </main>
 </template>

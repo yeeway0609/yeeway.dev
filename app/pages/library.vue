@@ -96,23 +96,23 @@ const filteredItems = computed(() => {
           >
           <span>{{ work.title }}</span>
 
-          <Badge
-            class="absolute top-1 left-1 px-1.5 text-xs sm:top-2 sm:left-2"
-            variant="secondary"
+          <UBadge
+            class="absolute top-1 left-1 sm:top-2 sm:left-2"
+            color="neutral"
           >
             {{ RATING_LABELS.get(String(work.rating)) ?? work.rating }}
-          </Badge>
+          </UBadge>
 
-          <Badge
+          <UBadge
             v-if="work.releaseDate"
-            class="absolute right-2 bottom-2 text-xs opacity-0 transition-opacity group-hover:opacity-100"
-            variant="secondary"
+            class="absolute right-2 bottom-2 opacity-0 transition-opacity group-hover:opacity-100"
+            color="neutral"
           >
             {{ work.releaseDate }}<Icon
               class="ml-1 size-3"
               name="mingcute:arrow-right-up-fill"
             />
-          </Badge>
+          </UBadge>
         </a>
       </li>
     </ul>

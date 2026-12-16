@@ -61,13 +61,14 @@ const excerpt = computed(() =>
         />
         <span class="mx-2.5 text-[8px]">•</span>
         <div class="flex">
-          <Badge
+          <UBadge
             v-for="tag in tags"
             :key="tag"
-            class="mr-2 font-medium hover:bg-primary"
+            class="mr-2"
+            variant="soft"
           >
             #{{ tag }}
-          </Badge>
+          </UBadge>
         </div>
       </div>
     </div>

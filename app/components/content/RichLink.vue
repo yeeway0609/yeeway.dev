@@ -9,23 +9,20 @@ const { href, imgSrc } = defineProps<RichLinkProps>()
 </script>
 
 <template>
-  <HoverCard
+  <UPopover
+    mode="hover"
     :open-delay="300"
     :close-delay="300"
+    :content="{ sideOffset: 4 }"
   >
-    <HoverCardTrigger as-child>
-      <a
-        class="link"
-        :href="href"
-        target="_blank"
-        rel="noopener noreferrer"
-      ><slot /></a>
-    </HoverCardTrigger>
+    <a
+      class="link"
+      :href="href"
+      target="_blank"
+      rel="noopener noreferrer"
+    ><slot /></a>
 
-    <HoverCardContent
-      class="overflow-hidden p-0"
-      :side-offset="4"
-    >
+    <template #content>
       <img
         class="pointer-events-none aspect-video object-cover"
         :src="imgSrc"
@@ -33,6 +30,6 @@ const { href, imgSrc } = defineProps<RichLinkProps>()
         height="180"
         alt=""
       >
-    </HoverCardContent>
-  </HoverCard>
+    </template>
+  </UPopover>
 </template>

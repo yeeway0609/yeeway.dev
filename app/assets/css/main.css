@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
+@import '@nuxt/ui';
 
 /* Vite root 是 app/，要手動加入 content/ 才會掃到 markdown 裡寫的 class */
 @source '../../../content';
@@ -17,6 +17,21 @@
   --animate-badge-popup: badge-popup 3s;
   --animate-img-loading: img-loading 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-song-marquee: marquee-scroll 16s linear infinite;
+}
+
+/* Nuxt UI 的 primary 色階，500 / 400 分別等於淺色 / 深色模式的 --primary；static 才會在沒用到 class 時也輸出變數 */
+@theme static {
+  --color-brand-50: hsl(231 100% 97%);
+  --color-brand-100: hsl(231 96% 94%);
+  --color-brand-200: hsl(231 96% 89%);
+  --color-brand-300: hsl(231 96% 85%);
+  --color-brand-400: hsl(231 96% 81%);
+  --color-brand-500: hsl(231 96% 65%);
+  --color-brand-600: hsl(231 80% 55%);
+  --color-brand-700: hsl(231 65% 45%);
+  --color-brand-800: hsl(231 55% 35%);
+  --color-brand-900: hsl(231 50% 25%);
+  --color-brand-950: hsl(231 55% 15%);
 }
 
 @theme inline {
@@ -40,11 +55,6 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
   @keyframes marquee {
@@ -58,8 +68,6 @@
 }
 
 :root {
-  --radius: 0.625rem;
-
   --background: hsl(231 9.6% 99.05%); /* #FCFCFD */
   --foreground: hsl(231 45.8% 10.53%);
   --border: hsl(214.3 31.8% 91.4%);
@@ -79,6 +87,12 @@
   --card-foreground: hsl(231 45.8% 10.53%);
   --popover: hsl(228 31.6% 97.3%);
   --popover-foreground: hsl(231 45.8% 10.53%);
+}
+
+/* Nuxt UI 只沿用網站背景（雜訊底紋），其餘配色交給 app.config.ts 的 primary / neutral；寫在 layer 外才蓋得過 Nuxt UI 的預設 */
+:root {
+  --ui-bg: var(--background);
+  --ui-radius: 0.3125rem;
 }
 
 .dark {
@@ -115,8 +129,9 @@
 }
 
 @layer components {
+  /* 與 Nuxt UI 的 UContainer（Header / Footer）同寬、同內距，內容才會跟頭貼對齊 */
   .layout-container {
-    @apply mx-auto w-full max-w-7xl px-4 md:px-18;
+    @apply mx-auto w-full max-w-(--ui-container) px-4 sm:px-6 lg:px-8;
   }
 
   .page-title {

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { cn } from '~/lib/utils'
-
 useSeoMeta({ title: '部落格' })
 
 const route = useRoute()
@@ -64,24 +62,24 @@ const filteredPosts = computed(() => {
           Tags:
         </h3>
         <div class="flex flex-wrap items-center justify-start gap-2">
-          <NuxtLink
+          <UButton
             to="/blog"
+            size="xs"
+            :variant="currentTag ? 'soft' : 'solid'"
             :aria-current="currentTag ? undefined : 'page'"
           >
-            <Badge :class="cn('font-medium hover:bg-primary', currentTag ? 'bg-muted-foreground' : 'bg-primary')">
-              All
-            </Badge>
-          </NuxtLink>
-          <NuxtLink
+            All
+          </UButton>
+          <UButton
             v-for="tag in tags"
             :key="tag"
             :to="{ path: '/blog', query: { tag } }"
+            size="xs"
+            :variant="currentTag === tag ? 'solid' : 'soft'"
             :aria-current="currentTag === tag ? 'page' : undefined"
           >
-            <Badge :class="cn('font-medium hover:bg-primary', currentTag === tag ? 'bg-primary' : 'bg-muted-foreground')">
-              #{{ tag }}
-            </Badge>
-          </NuxtLink>
+            #{{ tag }}
+          </UButton>
         </div>
       </aside>
     </div>

@@ -32,11 +32,13 @@ const style = computed(() => ({ maxWidth: `${width}px`, maxHeight: `${height}px`
       loading="lazy"
       decoding="async"
     />
-    <Badge
+    <UBadge
       v-if="alt"
-      class="absolute bottom-2 left-2 bg-slate-900 text-sm font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 hover:bg-slate-900"
+      class="absolute bottom-2 left-2 opacity-0 transition-opacity group-hover:opacity-100"
+      color="neutral"
+      size="lg"
     >
       <figcaption>{{ alt }}</figcaption>
-    </Badge>
+    </UBadge>
   </figure>
 </template>
