@@ -4,5 +4,10 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "yeeway-dev-content", "database_id": "a7bc83f9-70ae-4cb3-bb79-b948a9498a6c" }
   ],
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "yeeway.dev", "custom_domain": true },
+    { "pattern": "www.yeeway.dev", "custom_domain": true }
+  ],
   "observability": { "enabled": true }
 }
