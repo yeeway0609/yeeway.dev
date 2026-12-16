@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { cn } from '~/lib/utils'
-import type { TocLink } from './TableOfContents.vue'
+import type { TocLink } from '~/components/blog/TableOfContents.vue'
 
 type MobileTableOfContentsProps = {
   links: TocLink[]

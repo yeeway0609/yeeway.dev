@@ -1,6 +1,6 @@
 import { queryCollection } from '@nuxt/content/server'
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
-import type { MinimarkBody } from '../lib/feed'
+import type { MinimarkBody } from '#server/lib/feed'
 
 // feed.xml 只在建置時預渲染，正式環境由靜態資源回應；動態載入 ../lib/feed，Worker bundle 才不會打包 HTML 轉換的套件
 export default defineEventHandler(async (event) => {
