@@ -45,18 +45,5 @@ export default defineContentConfig({
         })),
       }),
     }),
-    library: defineCollection({
-      type: 'data',
-      source: 'library.csv',
-      schema: z.object({
-        notionId: z.string(),
-        title: z.string(),
-        type: z.enum(['tv', 'movie', 'book']),
-        rating: z.coerce.number(),
-        imageUrl: z.string().nullish(),
-        releaseDate: z.string().nullish(),
-        externalUrl: z.string().nullish(),
-      }),
-    }),
   },
 })

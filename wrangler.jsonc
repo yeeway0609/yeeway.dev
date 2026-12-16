@@ -2,8 +2,14 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "yeeway-dev",
   "d1_databases": [
-    { "binding": "DB", "database_name": "yeeway-dev-content", "database_id": "a7bc83f9-70ae-4cb3-bb79-b948a9498a6c" }
+    { "binding": "DB", "database_name": "yeeway-dev-content", "database_id": "a7bc83f9-70ae-4cb3-bb79-b948a9498a6c", "migrations_dir": "migrations" }
   ],
+  // library:sync 把封面圖複製到這裡，assets.yeeway.dev 提供
+  "r2_buckets": [
+    { "binding": "R2_ASSETS", "bucket_name": "yeeway-dev-assets" }
+  ],
+  // 對應 nuxt.config.ts 的 nitro.scheduledTasks
+  "triggers": { "crons": ["0 * * * *"] },
   "workers_dev": true,
   "routes": [
     { "pattern": "yeeway.dev", "custom_domain": true },

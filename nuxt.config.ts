@@ -75,7 +75,7 @@ export default defineNuxtConfig({
     '/projects': { sitemap: { changefreq: 'monthly', priority: 0.9 } },
     '/about': { sitemap: { changefreq: 'monthly', priority: 0.8 } },
     '/uses': { sitemap: { changefreq: 'monthly', priority: 0.7 } },
-    '/library': { sitemap: { changefreq: 'weekly', priority: 0.6 } },
+    '/library': { prerender: false, sitemap: { changefreq: 'weekly', priority: 0.6 } },
   },
 
   sourcemap: { client: false },
@@ -96,6 +96,9 @@ export default defineNuxtConfig({
       // 輸出 /blog/xxx.html 而不是 /blog/xxx/index.html，避免 Workers 把網址導向加斜線的版本
       autoSubfolderIndex: false,
     },
+    experimental: { tasks: true },
+    // cron 也要寫進 wrangler.jsonc 的 triggers，Cloudflare 才會在這個時間呼叫 Worker
+    scheduledTasks: { '0 * * * *': ['library:sync'] },
   },
 
   vite: {
@@ -103,9 +106,9 @@ export default defineNuxtConfig({
   },
 
   typescript: {
-    // scripts/ 與 content.config.ts 不在 Nuxt 預設的任何 tsconfig 範圍內，併進 node 設定才會被型別檢查
+    // content.config.ts 不在 Nuxt 預設的任何 tsconfig 範圍內，併進 node 設定才會被型別檢查
     nodeTsConfig: {
-      include: ['../scripts/**/*', '../content.config.ts'],
+      include: ['../content.config.ts'],
       compilerOptions: { types: ['node'] },
     },
   },
@@ -142,7 +145,7 @@ export default defineNuxtConfig({
     crawlLinks: true,
     // /blog?tag=X 會被 crawler 抓到，但含 '?' 的路由不會寫入硬碟，只是白白浪費建置時間
     ignore: ['/blog?'],
-    routes: ['/', '/blog', '/about', '/uses', '/projects', '/library', '/feed.xml'],
+    routes: ['/', '/blog', '/about', '/uses', '/projects', '/feed.xml'],
   },
 
   shadcn: {

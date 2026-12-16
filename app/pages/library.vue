@@ -5,22 +5,12 @@ useSeoMeta({ title: '收藏清單' })
 
 const route = useRoute()
 
-const { data: items, error } = await useAsyncData('library-items', async () => {
-  try {
-    return await queryCollection('library')
-      .select('notionId', 'title', 'type', 'rating', 'imageUrl', 'releaseDate', 'externalUrl')
-      .order('releaseDate', 'DESC')
-      .order('title', 'ASC')
-      .all()
-  }
-  catch (err) {
-    console.error('[Library] Failed to query library collection:', err)
-    throw err
-  }
-}, { default: () => [] })
+// 資料由 library:sync 排程同步進 D1，這頁不預渲染，每次請求讀最新資料
+const { data: items, error } = await useFetch('/api/library', { key: 'library-items', default: () => [] })
 
 if (error.value) {
-  throw createError({ statusCode: 500, statusMessage: '[library] 讀取 content/library.csv 失敗', fatal: true })
+  console.error('[Library] Failed to fetch /api/library:', error.value)
+  throw createError({ statusCode: 500, statusMessage: '[library] 讀取收藏清單失敗', fatal: true })
 }
 
 function getFirstValue(value: LocationQueryValue | LocationQueryValue[] | undefined) {
@@ -92,7 +82,8 @@ const filteredItems = computed(() => {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <NuxtImg
+          <!-- 這頁不預渲染，ipxStatic 不會產生縮圖，所以直接用原圖 -->
+          <img
             v-if="work.imageUrl"
             class="absolute size-full object-cover"
             :src="work.imageUrl"

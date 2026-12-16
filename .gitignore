@@ -30,5 +30,3 @@ certificates
 .env.*
 !.env.example
 
-# library sync
-content/library.csv.tmp
