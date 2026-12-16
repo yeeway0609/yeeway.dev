@@ -70,12 +70,12 @@ async function fetchJson(url: string, init: RequestInit = {}): Promise<unknown> 
 
 // #region Notion
 
-type NotionProperty =
-  | { type: 'title', title: Array<{ plain_text: string }> }
-  | { type: 'select', select: { name: string } | null }
-  | { type: 'number', number: number | null }
-  | { type: 'url', url: string | null }
-  | { type: string }
+type NotionProperty
+  = | { type: 'title', title: Array<{ plain_text: string }> }
+    | { type: 'select', select: { name: string } | null }
+    | { type: 'number', number: number | null }
+    | { type: 'url', url: string | null }
+    | { type: string }
 
 export type NotionPage = {
   id: string

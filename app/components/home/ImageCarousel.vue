@@ -22,7 +22,11 @@ const IMAGES: CarouselImage[] = [
 const ROTATION = 1.3
 const DEFAULT_SIZE = 200
 
-const sizedImages = IMAGES.map(image => ({ ...image, width: image.width ?? DEFAULT_SIZE, height: image.height ?? DEFAULT_SIZE }))
+const sizedImages = IMAGES.map(image => ({
+  ...image,
+  width: image.width ?? DEFAULT_SIZE,
+  height: image.height ?? DEFAULT_SIZE,
+}))
 
 const carousel = useTemplateRef<ComponentPublicInstance>('carousel')
 const overflowWidth = ref(0)

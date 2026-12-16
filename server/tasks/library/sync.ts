@@ -5,15 +5,7 @@ import type { LibraryType } from '#shared/utils/constants'
 import { getCloudflareEnv } from '#server/lib/cloudflare'
 import type { CloudflareEnv, D1PreparedStatement } from '#server/lib/cloudflare'
 import { deleteLibraryItem, getSyncedEditTimes, upsertLibraryItem } from '#server/lib/library/repository'
-import {
-  fetchNotionPages,
-  getDetailsLoader,
-  mirrorCover,
-  readNumber,
-  readSelect,
-  readTitle,
-  readUrl,
-} from '#server/lib/library/sources'
+import { fetchNotionPages, getDetailsLoader, mirrorCover, readNumber, readSelect, readTitle, readUrl } from '#server/lib/library/sources'
 import type { NotionPage } from '#server/lib/library/sources'
 
 /** 免費方案每次最多 50 個對外請求（Notion 約 3 個、每筆最多 2 個），剩下的留給下次排程 */

@@ -93,7 +93,7 @@ const filteredItems = computed(() => {
             loading="lazy"
             decoding="async"
             fetchpriority="low"
-          />
+          >
           <span>{{ work.title }}</span>
 
           <Badge

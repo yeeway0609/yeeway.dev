@@ -26,13 +26,18 @@ export default withNuxt(
       'vue/multi-word-component-names': 'off',
       'func-style': ['error', 'declaration'],
       'prefer-template': 'error',
+      '@stylistic/object-curly-newline': ['error', {
+        ImportDeclaration: 'never',
+        ExportDeclaration: { consistent: true },
+        ObjectExpression: { consistent: true },
+        ObjectPattern: { consistent: true },
+      }],
       '@stylistic/max-len': ['warn', {
         code: 120,
         ignoreStrings: true,
         ignoreTemplateLiterals: true,
         ignoreUrls: true,
-        // Tailwind class 字串拆行反而難讀，template 裡的 class / :class 屬性不算長度
-        ignorePattern: String.raw`^\s*(<\w[\w.-]*\s+)?:?class="`,
+        ignorePattern: String.raw`^\s*(import\s|(<\w[\w.-]*\s+)?:?class=")`,
       }],
     },
   },
